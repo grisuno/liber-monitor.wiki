@@ -1,219 +1,63 @@
-Welcome to the liber-monitor wiki!
+# Second Brain
 
-<img width="1024" height="1024" alt="image" src="https://github.com/user-attachments/assets/0d9b8941-0ef6-4df9-8b71-59c4ef09b062" />
+*Last synthesized: 2026-10-07 | 9 files | 1 concept pages | offline, zero tokens*
 
-# Liber Monitor
+> Raw sources -> readmenator wiki -> links (Karpathy LLM Wiki Pattern, deterministic).
+> Start here, then open one community page. Prefer grep over full reads.
 
-[EN]
+## Vault Overview
 
-**TL;DR**: Detects neural network overfitting 2-3 epochs early using 
-geometric entropy. 200 lines. NumPy only. Works now.
+The codebase centres on `test_integration.py`, `03_forced_collapse.py`, `test_monitor.py`. Architecturally it is 3 layers, dominant utility (6 files) across 1 import-based communities. Recorded risk surface: 0 security findings and 0 dependency cycles.
 
-## The 30-second pitch
+Communities are self-contained in the resolved import graph; no cross-boundary bridges were recorded.
 
-Traditional metrics (loss, accuracy) are **lagging indicators**. 
-They tell you overfitting happened *after* it happened.
+Open work clusters around documentation (89% file coverage), 0 security findings, 0 taint paths, and 5 suggested exploration questions in `queries.md`.
 
-L metric is a **leading indicator**. It detects structural collapse 
-before performance degrades.
+## Stats
 
-## Show me
+| Metric | Value |
+|--------|-------|
+| Files | 9 |
+| Symbols | 41 |
+| Resolved imports | 0 |
+| Languages | py, sh |
+| Communities | 1 |
+| Doc coverage | 89% (8/9 files) |
+| Security findings | 0 |
+| Estimated read cost | ~1659 tokens (chars/4, offline so $0) |
 
-[https://huggingface.co/spaces/grisun0/liber-monitor-demo](https://huggingface.co/spaces/grisun0/liber-monitor-demo)
+## Reading Order
 
-## Install & Use
-```python
-pip install --index-url https://test.pypi.org/simple/ liber-monitor
+1. Skim Stats and God Nodes below for blast radius.
+2. Open the largest community page first, then follow Connections.
+3. Use `queries.md` for the next question; log the answer there.
 
-from liber_monitor import singular_entropy, regime
-
-L = singular_entropy(your_model)
-status = regime(L)  # 'healthy', 'warning', or 'critical'
-
-if status == 'critical':
-    print("Stop training NOW")
+```
+grep -rn '<keyword>' index.md community_*.md
+readmenator query "<question>" --target readmenator_liber-monitor__o62dyxo
 ```
 
-## Why it works
+## Concept Wiki
 
-- [https://deepwiki.com/grisuno/liber-monitor](https://deepwiki.com/grisuno/liber-monitor)
-- [https://github.com/grisuno/resma](https://github.com/grisuno/resma)
+- [root (9 files, cohesion 1.00)](community_0_root)
 
-## Where it came from
+## God Nodes
 
-This tool emerged from RESMA research exploring quantum-geometric 
-approaches to ML. You don't need to understand (or believe) the 
-theory to use it.
+| File | Score |
+|------|-------|
+| [`tests/test_integration.py`](https://github.com/grisuno/liber-monitor/blob/65dcaa2e25487b8a31d56b8c3b92d1969513af42/tests/test_integration.py) | 1.3 |
+| [`experiments/03_forced_collapse.py`](https://github.com/grisuno/liber-monitor/blob/65dcaa2e25487b8a31d56b8c3b92d1969513af42/experiments/03_forced_collapse.py) | 0.7 |
+| [`tests/test_monitor.py`](https://github.com/grisuno/liber-monitor/blob/65dcaa2e25487b8a31d56b8c3b92d1969513af42/tests/test_monitor.py) | 0.7 |
+| [`app.py`](https://github.com/grisuno/liber-monitor/blob/65dcaa2e25487b8a31d56b8c3b92d1969513af42/app.py) | 0.6 |
+| [`experiments/01_ultra_fast.py`](https://github.com/grisuno/liber-monitor/blob/65dcaa2e25487b8a31d56b8c3b92d1969513af42/experiments/01_ultra_fast.py) | 0.4 |
 
-Full backstory: [github.com/grisuno/resma]
+## Strongest Connections
 
-## License
+- No cross-community connections recorded.
 
-GPL v3 - Use freely, share openly, audit publicly.
+## Navigation Tips
 
-I built a neural network health monitor that detects 
-overfitting 2-3 epochs before traditional metrics.
-
-Math: von Neumann entropy on weight manifolds
-Code: 200 lines of NumPy
-License: GPL v3
-Demo: [https://huggingface.co/spaces/grisun0/liber-monitor-demo](https://huggingface.co/spaces/grisun0/liber-monitor-demo)
-
-Born from a weekend physics experiment. 
-Let's see if it's useful or just a fancy paperweight.
-
-#MachineLearning #OpenSource
-
-[ES]
-
-**Detección geométrica de overfitting 2-3 épocas antes que val_loss.**
-
-## Validación Empírica (3 Experimentos)
-
-| Experimento | Dataset | Épocas | Resultado Clave |
-|-------------|---------|--------|-----------------|
-| **01 Ultra-Rápido** | Datos sintéticos tóxicos | 15 | **L predijo colapso 2 épocas antes** ✅ |
-| **02 MNIST Completo** | MNIST real (1000/200) | 25 | **Sin falsos positivos** ✅ |
-| **03 Colapso Forzado** | Modelo grande + datos tóxicos | 30 | **Detectó deterioro en época 8** ✅ |
-
-## Instalación
-
-```bash
-# Clonar repo
-git clone https://github.com/grisuno/liber-monitor
-cd liber-monitor
-
-# Instalar en modo desarrollo
-pip3 install -e .[experiments]
-or
-pip3 install --index-url https://test.pypi.org/simple/ --extra-index-url https://pypi.org/simple/ liber-monitor
-
-# Ejecutar experimentos
-python3 experiments/01_ultra_fast.py
-python3 experiments/02_complete_mnist.py
-python3 experiments/03_forced_collapse.py
-
-# Ejecutar tests
-pytest tests/ -v
-```
-
-## Uso Básico (Early Stopping Inteligente)
-
-```python
-import torch.nn as nn
-from liber_monitor import SovereigntyMonitor
-
-model = nn.Sequential(
-    nn.Linear(784, 128),
-    nn.ReLU(),
-    nn.Linear(128, 10)
-)
-
-monitor = SovereigntyMonitor(epsilon=0.1, patience=2)
-
-for epoch in range(100):
-    # Tu loop de entrenamiento
-    train(...)
-    
-    # Monitoreo en tiempo real
-    diagnostics = monitor.get_diagnostics(model)
-    print(f"Epoch {epoch}: L={diagnostics['global']['L']:.3f} "
-          f"({diagnostics['global']['regime']})")
-    
-    # Early stopping automático (2-3 épocas antes)
-    if diagnostics['global']['should_stop']:
-        print(f"🚨 ALERTA: Colapso detectado en época {epoch}")
-        print("Deteniendo entrenamiento preventivamente...")
-        break
-```
-
-## API Simple (Sin Estado)
-
-```python
-from liber_monitor import singular_entropy, regime
-
-L = singular_entropy(model)  # Un solo número: 0.0 - 10.0
-status = regime(L)             # 'healthy', 'warning', 'critical'
-```
-
-## Interpretación de Métricas
-- Régimen Global (L promedio del modelo)
-- L > 1.0: healthy → Generalización óptima, continuar entrenando
-- 0.5 < L ≤ 1.0: warning → Transición crítica, monitorear de cerca
-- L ≤ 0.5: critical → Colapso inminente, detener entrenamiento
-
-Por Capa Individual
-
-Cada capa lineal/convolucional es analizada independientemente, permitiendo identificar qué capa específica está colapsando primero.
-Parámetros Calibrados Empíricamente
-
-```python
-monitor = SovereigntyMonitor(
-    epsilon=0.1,          # Umbral de estabilidad (validado)
-    patience=2,           # Épocas críticas consecutivas (2 = 2-3 épocas de anticipación)
-    warning_threshold=0.5, # Punto de no retorno (validado)
-    track_layers=True     # Monitoreo granular por capa
-)
-```
-
-## Validación Retroactiva
-
-```python
-from liber_monitor.utils import validate_early_stopping
-
-# Tu historial de entrenamiento
-history = monitor.history
-overfitting_epoch = 12  # Ground truth
-
-validation = validate_early_stopping(history, overfitting_epoch)
-# {'valid': True, 'anticipation_epochs': 2, ...}
-```
-
-## Exportar Reporte
-
-```python
-from liber_monitor.utils import export_report
-
-export_report(monitor.history, "my_model", "report.json")
-# Exporta JSON para pipelines de producción
-```
-## Resultados Esperados
-
-### Experimento 01 (15 épocas)
-- Val_loss colapsa en época 6
-- L detecta en época 4 (2 épocas de anticipación) ✅
-
-### Experimento 02 (25 épocas)
-- L se mantiene entre 4.0-5.9 (SOBERANO)
-- No falsos positivos ✅
-
-### Experimento 03 (30 épocas)
-- L colapsa en época 14 (crítico)
-- Deterioro gradual detectado en época 8 ✅
-
-## Demo rápida
-
-Corre `python examples/quick_demo.py` para veer la salida simulada. El entrenamiento real muestra el mismo patrón.
-
-## Links
-
-- [https://test.pypi.org/project/liber-monitor/](https://test.pypi.org/project/liber-monitor/)
-- [https://huggingface.co/spaces/grisun0/liber-monitor-demo](https://huggingface.co/spaces/grisun0/liber-monitor-demo)
-- [https://deepwiki.com/grisuno/liber-monitor](https://deepwiki.com/grisuno/liber-monitor)
-
-## Licencia
-GPL v3 - Usa, modifica, comparte libremente.
-Si usas esta herramienta en investigación, cita el trabajo original:
-
-```bibtex
-@software{resma2025,
-  title={RESMA: A Geometric Framework for Neural Network Monitoring},
-  author={RESMA Project},
-  url={https://github.com/grisuno/resma}
-}
-```
-
-
-![Python](https://img.shields.io/badge/python-3670A0?style=for-the-badge&logo=python&logoColor=ffdd54) ![Shell Script](https://img.shields.io/badge/shell_script-%23121011.svg?style=for-the-badge&logo=gnu-bash&logoColor=white) ![Flask](https://img.shields.io/badge/flask-%23000.svg?style=for-the-badge&logo=flask&logoColor=white) [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
-
-[![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/Y8Y2Z73AV)
+- Obsidian Graph View works: every community page links back here.
+- `connections.json` is machine-readable for GraphRAG pipelines.
+- `REPORT.md` states what was extracted vs inferred and current limits.
+- Regenerate offline: `readmenator . --rebuild` (no network, no tokens).
